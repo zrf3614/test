@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file    led.c
  * @brief   LED 驱动实现文件。
  */

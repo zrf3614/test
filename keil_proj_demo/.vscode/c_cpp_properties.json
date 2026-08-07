@@ -8,11 +8,13 @@
                 "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\Legacy",
                 "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include",
                 "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\Drivers\\CMSIS\\Include",
+                "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\user\\inc",
                 "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\hardware\\inc",
                 "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\MDK-ARM",
                 "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\Core\\Src",
                 "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\Drivers\\STM32H7xx_HAL_Driver\\Src",
                 "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\hardware\\src",
+                "c:\\Users\\zrf\\Desktop\\test\\keil_proj_demo\\user\\src",
                 "${default}"
             ],
             "defines": [
