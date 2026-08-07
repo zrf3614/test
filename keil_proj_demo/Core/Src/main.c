@@ -52,7 +52,7 @@
 #define LED_COUNT   4U    /* 板载 LED 数量，U 表示 unsigned 无符号数 */
 #define BLINK_TIMES 5U   /* 每颗 LED 闪烁次数 */
 #define DELAY_MS    260U  /* LED 亮/灭持续时间，单位毫秒 */
-#define BEEP_MS    300U/*一声的时长 */
+#define BEEP_MS    300U /* 一声的时长 */
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -128,11 +128,12 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    current_led = 1U; /* 练习点：改成 2U，观察从哪颗 LED 开始 */
+    current_led = 1U; /* LED1 开始，满足"LED1闪1次、LED2闪2次..." */
 
     /* while 循环：条件成立就反复执行 {} 里的代码 */
     while (current_led <= led_count)
     {
+      blink_times = current_led; /* 闪烁次数 = LED 编号 */
       blink_led(current_led, blink_times, delay_ms);
       current_led++; /* 等价于 current_led = current_led + 1 */
     }
