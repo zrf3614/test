@@ -19,7 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "gpio.h"
-
+#include "alarm_sys.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /*
@@ -69,11 +69,7 @@
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MPU_Config(void);
-/* USER CODE BEGIN PFP */
-/* 函数声明（原型）：告诉编译器函数名、参数和返回值，定义在下方 USER CODE 4 */
-void blink_led(uint8_t led_num, uint16_t times, uint32_t delay_ms);
-void beep(uint32_t beep_ms);
-/* USER CODE END PFP */
+
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
@@ -125,28 +121,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
-    current_led = 1U; /* LED1 开始，满足"LED1闪1次、LED2闪2次..." */
-
-    /* while 循环：条件成立就反复执行 {} 里的代码 */
-    while (current_led <= led_count)
-    {
-      blink_times = current_led; /* 闪烁次数 = LED 编号 */
-      blink_led(current_led, blink_times, delay_ms);
-      current_led++; /* 等价于 current_led = current_led + 1 */
-    }
-
-    /* if / else 判断：让延时每次变快一点，到 100 后重新回到初始值 */
-    if (delay_ms > 100U)
-    {
-      delay_ms +=20U; /* 练习点：改成 += 20U 看速度变化方向 */
-    }
-    else
-    {
-      delay_ms = DELAY_MS;
-    }
+    alarm_sys_func();
   }
   /* USER CODE END 3 */
 }
@@ -212,35 +187,7 @@ void SystemClock_Config(void)
 
 /* USER CODE BEGIN 4 */
 /* 函数定义：这里才是函数的具体实现 */
-void blink_led(uint8_t led_num, uint16_t times, uint32_t delay_ms)
-{
-  uint16_t i = 0U; /* 循环计数变量 */
 
-  /* if 判断：LED 编号只允许 1~4 */
-  if (led_num > LED_COUNT)
-  {
-    return; /* return 直接结束当前函数 */
-  }
-
-  /* for 循环：初始化; 判断条件; 每次循环后执行 */
-  for (i = 0U; i < times; i++)
-  {
-    led_on(led_num);          /* 点亮指定 LED */
-    HAL_Delay(delay_ms);      /* 延时一段时间 */
-    led_off(led_num);         /* 熄灭指定 LED */
-    HAL_Delay(delay_ms);
-  }
-}
-
-void beep(uint32_t beep_ms)
-{
-  buzzer_on();          /* 打开蜂鸣器 */
-  HAL_Delay(beep_ms);   /* 保持响一段时间 */
-  buzzer_off();         /* 关闭蜂鸣器 */
-}
-/* USER CODE END 4 */
-
- /* MPU Configuration */
 
 void MPU_Config(void)
 {
